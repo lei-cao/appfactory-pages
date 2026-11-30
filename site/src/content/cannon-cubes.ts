@@ -388,7 +388,7 @@ export const cannonCubes: AppContent = {
   appStoreId: "6836559489",
   buildNumber: 17,
   version: "1.0.0",
-  status: "building",
+  status: "live",
   platforms: ["iOS"],
   schemaCategory: "GameApplication",
   developer: DEVELOPER,
