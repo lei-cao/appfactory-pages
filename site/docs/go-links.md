@@ -6,7 +6,7 @@ Every QR code, share image and share text for a factory app points at one URL:
 https://appfactory.sg/go/<slug>/<source>
 ```
 
-- `<slug>` is the app's registry slug (`src/content/<file>.ts`, `slug:`), case-insensitive.
+- `<slug>` is the app's registry slug (`src/content/<file>.ts`, `slug:`) or its `host:` label, case-insensitive. Otter Harbor answers on both `/go/otter-harbor/...` and `/go/cannon-cubes/...`.
   It stays the internal id after a rebrand (LingoWonders is still `tracesheet`).
 - `<source>` names the surface the link came from, e.g. `share-hand`, `wrapped`,
   `qr`, `ig-reels`. Use `[a-z0-9-]`, up to 40 characters. Anything else, or

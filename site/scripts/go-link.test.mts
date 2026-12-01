@@ -31,14 +31,17 @@ const REGISTRY = [
   { file: "crowd-siege", slug: "crowd-siege" },
   { file: "harvest-town", slug: "harvest-town" },
   { file: "popline", slug: "popline", appStoreId: "6829481152" },
-  { file: "cannon-cubes", slug: "cannon-cubes", appStoreId: "6836559489" },
+  { file: "cannon-cubes", slug: "cannon-cubes", host: "otter-harbor", appStoreId: "6836559489" },
 ] as { file: string; slug: string; host?: string; domain?: string; appStoreId?: string; playStoreUrl?: string; playGoUrl?: string; playGo?: boolean; externalUrls?: { en: string } }[];
 
 // Not in the registry: exercises the Play branch (no live app has a Play URL yet).
 const PLAY_APP = { slug: "both", appStoreId: "123", playStoreUrl: "https://play.google.com/store/apps/details?id=x.y" };
 
 const APPS = [...REGISTRY, PLAY_APP];
-const deps = { apex: APEX, getApp: (s: string) => APPS.find((a) => a.slug === s) };
+const deps = {
+  apex: APEX,
+  getApp: (s: string) => APPS.find((a) => a.slug === s) ?? APPS.find((a) => "host" in a && a.host === s),
+};
 
 const UA = {
   iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
@@ -73,6 +76,7 @@ test("registry fixture matches the content files", () => {
     const id = src.match(/^ {2}appStoreId: "(\d+)",$/m)?.[1];
     assert.equal(id, a.appStoreId, `${a.file} appStoreId`);
     assert.equal(/^ {2}domain: "/m.test(src), !!a.domain, `${a.file} domain`);
+    assert.equal(src.match(/^ {2}host: "([a-z0-9-]+)",$/m)?.[1], a.host, `${a.file} host`);
     assert.equal(/^ {2}externalUrls:/m.test(src), !!a.externalUrls, `${a.file} externalUrls`);
     if (a.file === "ember-deck") {
       // Its store URLs are ternaries on this flag; flip the fixture with it.
@@ -227,4 +231,11 @@ test("WeChat's in-app browser gets the landing page on iPhone and Android, with 
 test("Popline: iPhone goes straight to the App Store, Android to the landing page (no Play listing)", () => {
   assert.deepEqual(go("/go/popline/qr", UA.iphone), redirect(apple("6829481152", "qr")));
   assert.deepEqual(go("/go/popline/qr", UA.android), redirect("https://popline.appfactory.sg/?utm_source=qr&utm_medium=go&utm_campaign=popline"));
+});
+
+test("Otter Harbor answers on its host label as well as its slug", () => {
+  for (const p of ["/go/otter-harbor/ig-bio", "/go/cannon-cubes/ig-bio"]) {
+    assert.deepEqual(go(p, UA.iphone), redirect(apple("6836559489", "ig-bio")), p);
+    assert.deepEqual(go(p, UA.windows), redirect("https://otter-harbor.appfactory.sg/?utm_source=ig-bio&utm_medium=go&utm_campaign=cannon-cubes"), p);
+  }
 });

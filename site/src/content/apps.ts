@@ -164,6 +164,10 @@ export function getApp(slug: string): AppContent | undefined {
   return apps.find((a) => a.slug === slug);
 }
 
+export function getAppByLabel(label: string): AppContent | undefined {
+  return getApp(label) ?? apps.find((a) => a.host === label);
+}
+
 /** Flattened per-locale view used by the pages. */
 export function localized(app: AppContent, locale: Locale) {
   return { ...app, ...app.i18n[locale] };
