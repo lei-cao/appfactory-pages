@@ -11,7 +11,7 @@ const en: AppLocalized = {
   subtitle: "Block Puzzle, Cannon & Physics",
   oneLiner:
     "A toy harbor island with eleven places to play: block puzzles with a cargo cannon, physics demolition, fireworks, a crane and more. Win to earn harbor tokens and restore the island.",
-  statusNote: "In development. Coming to the App Store for iPhone.",
+  statusNote: "Free on the App Store for iPhone.",
   metaTitle: "Otter Harbor: Cozy Arcade. Block Puzzle, Cannon & Physics",
   metaDescription:
     "A cozy harbor island where each pier is a small game: block puzzle with a cargo cannon, physics demolition, fireworks and more. Win harbor tokens to restore the island. No purchases, no account.",
@@ -147,7 +147,7 @@ const zhCn: AppLocalized = {
   subtitle: "方块益智、大炮和物理玩法",
   oneLiner:
     "一座玩具般的港口岛，有十一个地方可玩：带货运大炮的方块益智、物理拆除、烟花、吊车等等。获胜可赚取港口代币，修复这座岛。",
-  statusNote: "开发中，即将登陆 iPhone 版 App Store。",
+  statusNote: "已在 App Store 免费上架，支持 iPhone。",
   metaTitle: "水獭港：治愈街机，方块益智、大炮和物理玩法",
   metaDescription:
     "一座治愈的港口岛，每个码头都是一个小游戏：带货运大炮的方块益智、物理拆除、烟花等等。获胜赚取港口代币，修复小岛。无内购，无需账号。",
@@ -266,7 +266,7 @@ const zhTw: AppLocalized = {
   subtitle: "方塊益智、大砲和物理玩法",
   oneLiner:
     "一座玩具般的港口島，有十一個地方可玩：帶貨運大砲的方塊益智、物理拆除、煙花、吊車等等。獲勝可賺取港口代幣，修復這座島。",
-  statusNote: "開發中，即將登陸 iPhone 版 App Store。",
+  statusNote: "已在 App Store 免費上架，支援 iPhone。",
   metaTitle: "水獺港：療癒街機，方塊益智、大砲和物理玩法",
   metaDescription:
     "一座療癒的港口島，每個碼頭都是一個小遊戲：帶貨運大砲的方塊益智、物理拆除、煙花等等。獲勝賺取港口代幣，修復小島。無內購，無需帳號。",
@@ -384,9 +384,11 @@ export const cannonCubes: AppContent = {
   category: "game",
   icon: `${IMG}/icon.png`,
   ogImage: `${IMG}/og.png`,
+  appStoreUrl: "https://apps.apple.com/app/apple-store/id6836559489?pt=119559267&ct=site&mt=8",
+  appStoreId: "6836559489",
   buildNumber: 17,
   version: "1.0.0",
-  status: "building",
+  status: "live",
   platforms: ["iOS"],
   schemaCategory: "GameApplication",
   developer: DEVELOPER,
