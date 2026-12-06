@@ -7,6 +7,7 @@ https://appfactory.sg/go/<slug>/<source>
 ```
 
 - `<slug>` is the app's registry slug (`src/content/<file>.ts`, `slug:`) or its `host:` label, case-insensitive. Otter Harbor answers on both `/go/otter-harbor/...` and `/go/cannon-cubes/...`.
+  An app can also list extra labels in `goAliases:` (the app's own name when it differs from the slug): TiltFree answers on `/go/thinking-poker/...`, which is what the Thinking Poker app prints. The `utm_campaign` stays the slug (`tiltfree`).
   It stays the internal id after a rebrand (LingoWonders is still `tracesheet`).
 - `<source>` names the surface the link came from, e.g. `share-hand`, `wrapped`,
   `qr`, `ig-reels`. Use `[a-z0-9-]`, up to 40 characters. Anything else, or

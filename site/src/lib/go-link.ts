@@ -50,6 +50,15 @@ export type GoDecision =
   | { kind: "redirect"; url: string }
   | { kind: "detect"; ios: string; other: string };
 
+export function findGoApp<T extends Pick<AppBase, "slug" | "host" | "goAliases">>(
+  apps: readonly T[],
+  label: string,
+): T | undefined {
+  return (
+    apps.find((a) => a.slug === label) ?? apps.find((a) => a.host === label || a.goAliases?.includes(label))
+  );
+}
+
 /** True for `/go` and anything under `/go/`. */
 export function isGoPath(pathname: string): boolean {
   return pathname === "/go" || pathname.startsWith("/go/");
