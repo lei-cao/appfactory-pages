@@ -64,6 +64,7 @@ const zhTw: AppLocalized = {
 
 export const tiltFree: AppContent = {
   slug: "tiltfree",
+  goAliases: ["thinking-poker"],
   category: "app",
   // Build slot 2 — sits right after Poker Night, its sibling poker app.
   buildNumber: 2,

@@ -38,6 +38,7 @@ export interface AppBase {
    * TraceSheet became LingoWonders on 2026-10-18 → host "lingowonders".
    */
   host?: string;
+  goAliases?: string[];
   /**
    * Own registrable domain (e.g. "lingowonders.com"). When set it is the
    * app's canonical host: every absolute URL uses it, and the appfactory.sg
@@ -162,10 +163,6 @@ export const DEFAULT_DEVELOPER = "lei cao";
 
 export function getApp(slug: string): AppContent | undefined {
   return apps.find((a) => a.slug === slug);
-}
-
-export function getAppByLabel(label: string): AppContent | undefined {
-  return getApp(label) ?? apps.find((a) => a.host === label);
 }
 
 /** Flattened per-locale view used by the pages. */

@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   detectPage,
+  findGoApp,
   isGoPath,
   isShareListPath,
   resolveGo,
@@ -20,7 +21,7 @@ const APEX = "appfactory.sg";
 const PN_PLAY = "https://play.google.com/store/apps/details?id=sg.appfactory.poker_night";
 const REGISTRY = [
   { file: "poker-night", slug: "poker-night", appStoreId: "6788786222", playStoreUrl: PN_PLAY },
-  { file: "tiltfree", slug: "tiltfree", appStoreId: "6758140114", externalUrls: { en: "https://www.pokertools.ai?utm_source=appfactory.sg&utm_medium=referral&utm_campaign=crosspromo" } },
+  { file: "tiltfree", slug: "tiltfree", goAliases: ["thinking-poker"], appStoreId: "6758140114", externalUrls: { en: "https://www.pokertools.ai?utm_source=appfactory.sg&utm_medium=referral&utm_campaign=crosspromo" } },
   { file: "sushi-sort", slug: "sushi-sort", appStoreId: "6792529319" },
   { file: "tracesheet", slug: "tracesheet", host: "lingowonders", domain: "lingowonders.com", appStoreId: "6816287607" },
   { file: "ember-deck", slug: "ember-deck" },
@@ -32,7 +33,7 @@ const REGISTRY = [
   { file: "harvest-town", slug: "harvest-town" },
   { file: "popline", slug: "popline", appStoreId: "6829481152" },
   { file: "cannon-cubes", slug: "cannon-cubes", host: "otter-harbor", appStoreId: "6836559489" },
-] as { file: string; slug: string; host?: string; domain?: string; appStoreId?: string; playStoreUrl?: string; playGoUrl?: string; playGo?: boolean; externalUrls?: { en: string } }[];
+] as { file: string; slug: string; host?: string; goAliases?: string[]; domain?: string; appStoreId?: string; playStoreUrl?: string; playGoUrl?: string; playGo?: boolean; externalUrls?: { en: string } }[];
 
 // Not in the registry: exercises the Play branch (no live app has a Play URL yet).
 const PLAY_APP = { slug: "both", appStoreId: "123", playStoreUrl: "https://play.google.com/store/apps/details?id=x.y" };
@@ -40,7 +41,7 @@ const PLAY_APP = { slug: "both", appStoreId: "123", playStoreUrl: "https://play.
 const APPS = [...REGISTRY, PLAY_APP];
 const deps = {
   apex: APEX,
-  getApp: (s: string) => APPS.find((a) => a.slug === s) ?? APPS.find((a) => "host" in a && a.host === s),
+  getApp: (s: string) => findGoApp(APPS, s),
 };
 
 const UA = {
@@ -78,6 +79,11 @@ test("registry fixture matches the content files", () => {
     assert.equal(/^ {2}domain: "/m.test(src), !!a.domain, `${a.file} domain`);
     assert.equal(src.match(/^ {2}host: "([a-z0-9-]+)",$/m)?.[1], a.host, `${a.file} host`);
     assert.equal(/^ {2}externalUrls:/m.test(src), !!a.externalUrls, `${a.file} externalUrls`);
+    assert.deepEqual(
+      src.match(/^ {2}goAliases: \[(.*)\],$/m)?.[1].split(", ").map((x) => JSON.parse(x)),
+      a.goAliases,
+      `${a.file} goAliases`,
+    );
     if (a.file === "ember-deck") {
       // Its store URLs are ternaries on this flag; flip the fixture with it.
       assert.match(src, /const RELEASED = \{ ios: false, android: false \};/);
@@ -238,4 +244,17 @@ test("Otter Harbor answers on its host label as well as its slug", () => {
     assert.deepEqual(go(p, UA.iphone), redirect(apple("6836559489", "ig-bio")), p);
     assert.deepEqual(go(p, UA.windows), redirect("https://otter-harbor.appfactory.sg/?utm_source=ig-bio&utm_medium=go&utm_campaign=cannon-cubes"), p);
   }
+});
+
+test("an app's go alias resolves like its slug, campaign and all", () => {
+  for (const ua of Object.values(UA)) {
+    assert.deepEqual(go("/go/thinking-poker/hand-share", ua), go("/go/tiltfree/hand-share", ua));
+    assert.deepEqual(go("/go/Thinking-Poker", ua), go("/go/tiltfree", ua));
+  }
+  assert.deepEqual(go("/go/thinking-poker/hand-share", UA.iphone), redirect(apple("6758140114", "hand-share")));
+  assert.deepEqual(
+    go("/go/thinking-poker/hand-share", UA.android),
+    redirect(`https://www.pokertools.ai/?${utm("hand-share", "tiltfree")}`),
+  );
+  assert.equal(findGoApp(APPS, "thinking"), undefined);
 });

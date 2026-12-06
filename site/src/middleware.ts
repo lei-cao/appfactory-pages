@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { APEX_DOMAIN } from "@/lib/site";
 import { DEFAULT_LOCALE } from "@/lib/i18n";
 import { decideHost } from "@/lib/host-routing";
-import { detectPage, isGoPath, isShareListPath, resolveGo } from "@/lib/go-link";
-import { apps, getAppByLabel } from "@/content/apps";
+import { detectPage, findGoApp, isGoPath, isShareListPath, resolveGo } from "@/lib/go-link";
+import { apps } from "@/content/apps";
 
 export function middleware(req: NextRequest) {
   const host = (req.headers.get("host") ?? "").split(":")[0].toLowerCase();
@@ -23,7 +23,7 @@ export function middleware(req: NextRequest) {
   if (isGoPath(url.pathname)) {
     const go = resolveGo(url.pathname, req.headers.get("user-agent") ?? "", {
       apex: APEX_DOMAIN,
-      getApp: getAppByLabel,
+      getApp: (label) => findGoApp(apps, label),
     });
     const res =
       go.kind === "redirect"

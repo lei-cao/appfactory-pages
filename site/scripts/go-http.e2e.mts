@@ -101,6 +101,13 @@ test("one normal link per platform", async () => {
   assert.ok(mac.body.includes(JSON.stringify(pnLanding("share-night"))), "detect page carries the landing URL");
 });
 
+test("the Thinking Poker app's QR link: iPhone to the App Store, Android and WeChat to pokertools.ai", async () => {
+  const tiltfreeLanding = "https://www.pokertools.ai/?utm_source=hand-share&utm_medium=go&utm_campaign=tiltfree";
+  await expectRedirect("/go/thinking-poker/hand-share", UA.iphone, apple("6758140114", "hand-share"));
+  await expectRedirect("/go/thinking-poker/hand-share", UA.android, tiltfreeLanding);
+  await expectRedirect("/go/thinking-poker/hand-share", `${UA.iphone} MicroMessenger/8.0.50`, tiltfreeLanding);
+});
+
 test("share-list page and static files are untouched", async () => {
   const list = await get("/go/tracesheet/l", UA.iphone);
   assert.deepEqual([list.status, list.cache], [200, "no-store"]);
