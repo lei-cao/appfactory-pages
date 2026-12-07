@@ -406,8 +406,6 @@ const zhTw: AppLocalized = {
 export const thousandCuts: AppContent = {
   slug: "thousand-cuts",
   category: "game",
-  appStoreUrl: "https://apps.apple.com/app/apple-store/id6844206315?pt=119559267&ct=site&mt=8",
-  appStoreId: "6844206315",
   buildNumber: 18,
   version: "1.0.0",
   status: "building",
