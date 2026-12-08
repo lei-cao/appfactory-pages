@@ -33,6 +33,7 @@ const REGISTRY = [
   { file: "harvest-town", slug: "harvest-town" },
   { file: "popline", slug: "popline", appStoreId: "6829481152" },
   { file: "cannon-cubes", slug: "cannon-cubes", host: "otter-harbor", appStoreId: "6836559489" },
+  { file: "thousand-cuts", slug: "thousand-cuts" },
 ] as { file: string; slug: string; host?: string; goAliases?: string[]; domain?: string; appStoreId?: string; playStoreUrl?: string; playGoUrl?: string; playGo?: boolean; externalUrls?: { en: string } }[];
 
 // Not in the registry: exercises the Play branch (no live app has a Play URL yet).

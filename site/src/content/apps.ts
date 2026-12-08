@@ -141,6 +141,7 @@ import { crowdSiege } from "./crowd-siege";
 import { harvestTown } from "./harvest-town";
 import { popline } from "./popline";
 import { cannonCubes } from "./cannon-cubes";
+import { thousandCuts } from "./thousand-cuts";
 
 export const apps: AppContent[] = [
   pokerNight,
@@ -156,6 +157,7 @@ export const apps: AppContent[] = [
   harvestTown,
   popline,
   cannonCubes,
+  thousandCuts,
 ];
 
 /** The developer name privacy policies use when an app sets none. */
