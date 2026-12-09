@@ -2,7 +2,7 @@
 import type { AppContent, AppLocalized } from "./apps";
 
 const DEVELOPER = "APPFACTORY STUDIO PTE. LTD.";
-const UPDATED = "2026-12-08";
+const UPDATED = "2026-12-09";
 
 const en: AppLocalized = {
   name: "Thousand Cut Kitchen",
@@ -16,15 +16,15 @@ const en: AppLocalized = {
     { title: "Ice is a rest in the bar", body: "Each food hides a band of ice. Lift before it, press again after it. Frost at the edges only scrapes; the solid middle chips the blade." },
     { title: "The band never stops", body: "Drums, bass and chords keep playing whether you cut or not. Your chops ride on top, and cutting well brings the tune in, layer by layer." },
     { title: "A sharper edge every clean phrase", body: "Eight foods make one musical phrase. Play it cleanly and the edge climbs a step: 16 cuts a food, then 24, 32, 48, and on past 1,024." },
-    { title: "Three notches on the blade", body: "Chip it three times and the blade snaps. Start again a few steps lower, or watch a video you choose to reforge it and carry on." },
-    { title: "No account, progress on your device", body: "No sign-up and nothing to buy. Progress and settings stay on your device. English, Simplified Chinese and Traditional Chinese." },
+    { title: "Three notches on the blade", body: "Chip it three times and the blade snaps. Start again a few steps lower and climb back." },
+    { title: "No ads, one purchase for all the music", body: "Three songs are free. One purchase unlocks every other song for good, and Restore Purchases brings it back on a new phone. No ads and no sign-up; progress stays on your device. English, Simplified Chinese and Traditional Chinese." },
   ],
   screenshots: [],
   faqs: [
-    { q: "Are there ads or in-app purchases?", a: "There is nothing to buy. There are reward videos you choose to watch." },
+    { q: "Are there ads or in-app purchases?", a: "There are optional in-app purchases, processed by the App Store. There are no ads." },
     { q: "Do I need an account?", a: "No. There is no sign-up and no account." },
     { q: "Where is my progress kept?", a: "Only on your device. We never receive it, so deleting the app removes it." },
-    { q: "What does the game collect?", a: "Only what the privacy policy lists, through Google AdMob, Google Analytics for Firebase, Firebase Crashlytics, Tenjin and Apple Ads attribution (AdServices). It never asks for your name, email or contacts." },
+    { q: "What does the game collect?", a: "Only what the privacy policy lists, through Google Analytics for Firebase, Firebase Crashlytics, Tenjin and Apple Ads attribution (AdServices). It never asks for your name, email or contacts." },
   ],
   privacy: {
     updated: UPDATED,
@@ -32,35 +32,32 @@ const en: AppLocalized = {
       {
         heading: "Overview",
         body: [
-          "Thousand Cut Kitchen is a game that works on your device. It has no accounts and never asks for your name, email or contacts. To show ads and to keep the game working well, it uses the services described below. We do not sell your data.",
-        ],
-      },
-      {
-        heading: "Ads: Google AdMob",
-        body: [
-          "The game shows ads from Google AdMob. Rewarded videos are always your choice: you watch one only when you tap for a reward. There are no banners.",
-          "To choose and measure ads, AdMob receives information about your device (model, system version, language), the ads you see and tap, and an approximate location derived from your IP address. It receives your device's advertising identifier only if you allow tracking when the app asks (App Tracking Transparency). If you decline, the game and its ads work the same; the ads are just not personalised. You can change this any time in the iPhone's Settings > Privacy & Security > Tracking.",
-          "Where the law requires it (the European Economic Area, the UK, Switzerland and US states with privacy laws), Google's consent form asks for your choice before any ad is requested. You can reopen it any time in the game's Settings > Privacy choices.",
-          "Google's own policy explains how it uses this data: https://policies.google.com/technologies/ads",
+          "Thousand Cut Kitchen is a game that works on your device. It has no accounts and never asks for your name, email or contacts. To keep the game working well, it uses the services described below. We do not sell your data.",
         ],
       },
       {
         heading: "Mobile ad attribution and measurement: Tenjin",
         body: [
           "We use Tenjin to attribute installs to advertising campaigns and measure their performance. Tenjin receives install and session information, device and app details, IP address, a vendor or installation identifier, and the iOS advertising identifier (IDFA) only when tracking is allowed. The game connects to Tenjin after you answer the tracking prompt, whether you allow or deny it.",
-          "The game sends selected events such as first play, level completion and rewarded ads watched, as well as AdMob impression-level revenue and related ad details. Tenjin processes this for us and may share attribution and event data with enabled advertising partners, such as Meta, to measure and optimize campaigns. You can change tracking permission in iPhone Settings > Privacy & Security > Tracking. Tenjin privacy policy: https://tenjin.com/privacy/",
+          "The game sends selected events such as first play and level completion. Tenjin processes this for us and may share attribution and event data with enabled advertising partners, such as Meta, to measure and optimize campaigns. You can change tracking permission in iPhone Settings > Privacy & Security > Tracking. Tenjin privacy policy: https://tenjin.com/privacy/",
         ],
       },
       {
         heading: "Game statistics and crash reports: Firebase",
         body: [
-          "The game sends game events to Google Analytics for Firebase (for example a level started or finished, how long it took, whether an ad was shown) and crash reports to Firebase Crashlytics, so we can fix problems and balance the levels. These are tied to a random app-instance identifier, not to your name, and we use them only in aggregate. Google processes them for us: https://firebase.google.com/support/privacy",
+          "The game sends game events to Google Analytics for Firebase (for example a level started or finished, how long it took) and crash reports to Firebase Crashlytics, so we can fix problems and balance the levels. These are tied to a random app-instance identifier, not to your name, and we use them only in aggregate. Google processes them for us: https://firebase.google.com/support/privacy",
         ],
       },
       {
         heading: "Install attribution: Apple Ads",
         body: [
           "If the game was installed from an Apple Ads campaign, Apple's attribution service (AdServices) tells us which campaign. It sends no personal data.",
+        ],
+      },
+      {
+        heading: "Purchases",
+        body: [
+          "In-app purchases are processed by the Apple App Store or Google Play under their payment terms. We receive a confirmation of what was bought, never your payment details.",
         ],
       },
       {
@@ -72,7 +69,7 @@ const en: AppLocalized = {
       {
         heading: "Permissions",
         body: [
-          "Apart from the tracking question above, the game asks for no permissions: no camera, microphone, photos, contacts or precise location. There are no in-app purchases.",
+          "Apart from the tracking question above, the game asks for no permissions: no camera, microphone, photos, contacts or precise location.",
           "This privacy policy is linked in the game's Settings. When you open it, your browser loads it. That visit is between your browser and this website, not the game.",
         ],
       },
@@ -103,6 +100,12 @@ const en: AppLocalized = {
         heading: "License",
         body: [
           "We grant you a personal, non-exclusive, non-transferable license to install and play Thousand Cut Kitchen on devices you own or control, for your own non-commercial use, subject to the App Store or Google Play terms under which you got it.",
+        ],
+      },
+      {
+        heading: "Purchases and in-game items",
+        body: [
+          "In-app purchases are processed by the Apple App Store or Google Play under their payment terms. Refunds are handled by the store, not by us.",
         ],
       },
       {
@@ -149,15 +152,15 @@ const zhCn: AppLocalized = {
     { title: "冰是小节里的休止", body: "每样食材里藏着一段冰。冰前松手，冰后再按。边缘的霜只会刮一下，中间的硬冰会崩刀。" },
     { title: "乐队一直在演奏", body: "鼓、贝斯和和弦不会因为你停手而停。你的刀声叠在上面，切得好，旋律就一层一层进来。" },
     { title: "每切好一段，刀更锋利", body: "八样食材是一个乐句。整句切干净，刀锋升一级：一样菜 16 刀，然后 24、32、48，一直到 1,024 以上。" },
-    { title: "刀上有三个缺口", body: "崩三次，刀就断了。可以降几级重新开始，也可以自愿看一段视频把刀重铸，接着切。" },
-    { title: "不用注册，进度留在设备上", body: "无需注册，没有需要购买的内容。进度和设置只保存在你的设备上。支持英文、简体中文和繁体中文。" },
+    { title: "刀上有三个缺口", body: "崩三次，刀就断了。降几级重新开始，再一级一级切回来。" },
+    { title: "没有广告，一次购买解锁全部音乐", body: "三首歌免费。一次购买永久解锁其余所有歌曲，换手机时用「恢复购买」找回。没有广告，无需注册，进度只保存在你的设备上。支持英文、简体中文和繁体中文。" },
   ],
   screenshots: [],
   faqs: [
-    { q: "有广告或内购吗？", a: "没有需要购买的内容。有可自愿观看的奖励视频。" },
+    { q: "有广告或内购吗？", a: "有可选的内购，由 App Store 处理。没有广告。" },
     { q: "需要注册账号吗？", a: "不需要。无需注册，也没有账号。" },
     { q: "我的进度存在哪里？", a: "只在你的设备上。我们不会收到这些数据，删除应用即会一并清除。" },
-    { q: "游戏会收集什么？", a: "只收集隐私政策列出的内容，通过 Google AdMob、Google Analytics for Firebase、Firebase Crashlytics、Tenjin和Apple Ads attribution (AdServices)。游戏不会索取你的姓名、邮箱或通讯录。" },
+    { q: "游戏会收集什么？", a: "只收集隐私政策列出的内容，通过 Google Analytics for Firebase、Firebase Crashlytics、Tenjin和Apple Ads attribution (AdServices)。游戏不会索取你的姓名、邮箱或通讯录。" },
   ],
   privacy: {
     updated: UPDATED,
@@ -165,35 +168,32 @@ const zhCn: AppLocalized = {
       {
         heading: "概述",
         body: [
-          "千刀厨房是一款在你的设备上运行的游戏。它没有账号，也不会索取你的姓名、邮箱或通讯录。为了展示广告并让游戏稳定运行，它使用下文说明的服务。我们不会出售你的数据。",
-        ],
-      },
-      {
-        heading: "广告：Google AdMob",
-        body: [
-          "游戏会展示 Google AdMob 的广告。奖励视频永远由你选择：只有你点击领取奖励时才会播放。没有横幅广告。",
-          "为了选择和衡量广告，AdMob 会收到你设备的信息（型号、系统版本、语言）、你看到和点击的广告，以及根据 IP 地址推算的大致位置。只有当你在应用询问时允许跟踪（App 跟踪透明度），它才会收到设备的广告标识符。若你拒绝，游戏和广告照常运行，只是广告不会个性化。你可以随时在 iPhone 的“设置 > 隐私与安全性 > 跟踪”中更改。",
-          "在法律要求的地区（欧洲经济区、英国、瑞士，以及设有隐私法的美国各州），请求任何广告之前会先由 Google 的同意表单询问你的选择，之后可随时在游戏的“设置 > 隐私选项”中重新打开。",
-          "Google 的政策说明了它如何使用这些数据：https://policies.google.com/technologies/ads",
+          "千刀厨房是一款在你的设备上运行的游戏。它没有账号，也不会索取你的姓名、邮箱或通讯录。为了让游戏稳定运行，它使用下文说明的服务。我们不会出售你的数据。",
         ],
       },
       {
         heading: "移动广告归因与效果衡量：Tenjin",
         body: [
           "我们使用 Tenjin 将安装归因于广告活动并衡量效果。Tenjin 会收到安装和会话信息、设备与应用信息、IP 地址、供应商或安装标识符；只有你允许追踪时才可读取 iOS 广告标识符（IDFA）。无论允许或拒绝，游戏都会在你回答追踪许可后连接 Tenjin。",
-          "游戏会发送首次游玩、完成关卡、观看激励广告等选定事件，以及 AdMob 单次展示的广告收入和相关广告信息。Tenjin 代我们处理这些数据，并可能与已启用的广告合作伙伴（例如 Meta）分享归因及事件数据，以衡量和优化广告活动。你可在 iPhone“设置 > 隐私与安全性 > 跟踪”更改许可。Tenjin 隐私政策：https://tenjin.com/privacy/",
+          "游戏会发送首次游玩、完成关卡等选定事件。Tenjin 代我们处理这些数据，并可能与已启用的广告合作伙伴（例如 Meta）分享归因及事件数据，以衡量和优化广告活动。你可在 iPhone“设置 > 隐私与安全性 > 跟踪”更改许可。Tenjin 隐私政策：https://tenjin.com/privacy/",
         ],
       },
       {
         heading: "游戏统计与崩溃报告：Firebase",
         body: [
-          "游戏会把游戏事件发送到 Google Analytics for Firebase（例如开始或完成一关、用时、是否展示了广告），并把崩溃报告发送到 Firebase Crashlytics，以便我们修复问题、调整关卡难度。这些数据关联的是随机的应用实例标识符，而不是你的姓名，我们只做汇总使用。由 Google 代为处理：https://firebase.google.com/support/privacy",
+          "游戏会把游戏事件发送到 Google Analytics for Firebase（例如开始或完成一关、用时），并把崩溃报告发送到 Firebase Crashlytics，以便我们修复问题、调整关卡难度。这些数据关联的是随机的应用实例标识符，而不是你的姓名，我们只做汇总使用。由 Google 代为处理：https://firebase.google.com/support/privacy",
         ],
       },
       {
         heading: "安装归因：Apple Ads",
         body: [
           "如果游戏是通过 Apple Ads 广告活动安装的，Apple 的归因服务（AdServices）会告诉我们来自哪个广告活动，不含个人数据。",
+        ],
+      },
+      {
+        heading: "购买",
+        body: [
+          "应用内购买由 Apple App Store 或 Google Play 依其付款条款处理。我们只收到购买了什么的确认，绝不会收到你的付款信息。",
         ],
       },
       {
@@ -205,7 +205,7 @@ const zhCn: AppLocalized = {
       {
         heading: "权限",
         body: [
-          "除上文的跟踪询问外，游戏不索取任何权限：不使用相机、麦克风、照片、通讯录或精确位置。游戏没有内购。",
+          "除上文的跟踪询问外，游戏不索取任何权限：不使用相机、麦克风、照片、通讯录或精确位置。",
           "本隐私政策链接在游戏的“设置”中。打开时将由你的浏览器加载它。这次访问发生在你的浏览器与本网站之间，与游戏本身无关。",
         ],
       },
@@ -236,6 +236,12 @@ const zhCn: AppLocalized = {
         heading: "许可",
         body: [
           "我们授予你个人的、非独占、不可转让的许可，允许你在自己拥有或控制的设备上安装并游玩《千刀厨房》，仅限个人非商业用途，并受你获取本应用时所适用的 App Store 或 Google Play 条款约束。",
+        ],
+      },
+      {
+        heading: "内购与游戏内物品",
+        body: [
+          "应用内购买由 Apple App Store 或 Google Play 依其付款条款处理。退款由商店处理，而非由我们处理。",
         ],
       },
       {
@@ -282,15 +288,15 @@ const zhTw: AppLocalized = {
     { title: "冰是小節裡的休止", body: "每樣食材裡藏著一段冰。冰前鬆手，冰後再按。邊緣的霜只會刮一下，中間的硬冰會崩刀。" },
     { title: "樂隊一直在演奏", body: "鼓、貝斯和和弦不會因為你停手而停。你的刀聲疊在上面，切得好，旋律就一層一層進來。" },
     { title: "每切好一段，刀更鋒利", body: "八樣食材是一個樂句。整句切乾淨，刀鋒升一級：一樣菜 16 刀，然後 24、32、48，一直到 1,024 以上。" },
-    { title: "刀上有三個缺口", body: "崩三次，刀就斷了。可以降幾級重新開始，也可以自願看一段影片把刀重鑄，接著切。" },
-    { title: "不用註冊，進度留在裝置上", body: "無需註冊，沒有需要購買的內容。進度和設定只儲存在你的裝置上。支援英文、簡體中文和繁體中文。" },
+    { title: "刀上有三個缺口", body: "崩三次，刀就斷了。降幾級重新開始，再一級一級切回來。" },
+    { title: "沒有廣告，一次購買解鎖全部音樂", body: "三首歌免費。一次購買永久解鎖其餘所有歌曲，換手機時用「恢復購買」找回。沒有廣告，無需註冊，進度只儲存在你的裝置上。支援英文、簡體中文和繁體中文。" },
   ],
   screenshots: [],
   faqs: [
-    { q: "有廣告或內購嗎？", a: "沒有需要購買的內容。有可自願觀看的獎勵影片。" },
+    { q: "有廣告或內購嗎？", a: "有可選的內購，由 App Store 處理。沒有廣告。" },
     { q: "需要註冊帳號嗎？", a: "不需要。無需註冊，也沒有帳號。" },
     { q: "我的進度存在哪裡？", a: "只在你的裝置上。我們不會收到這些資料，刪除 App 即會一併清除。" },
-    { q: "遊戲會蒐集什麼？", a: "只蒐集隱私權政策列出的內容，透過 Google AdMob、Google Analytics for Firebase、Firebase Crashlytics、Tenjin和Apple Ads attribution (AdServices)。遊戲不會索取你的姓名、電子郵件或通訊錄。" },
+    { q: "遊戲會蒐集什麼？", a: "只蒐集隱私權政策列出的內容，透過 Google Analytics for Firebase、Firebase Crashlytics、Tenjin和Apple Ads attribution (AdServices)。遊戲不會索取你的姓名、電子郵件或通訊錄。" },
   ],
   privacy: {
     updated: UPDATED,
@@ -298,35 +304,32 @@ const zhTw: AppLocalized = {
       {
         heading: "概述",
         body: [
-          "千刀廚房是一款在你的裝置上執行的遊戲。它沒有帳號，也不會索取你的姓名、電子郵件或通訊錄。為了顯示廣告並讓遊戲穩定執行，它使用下方說明的服務。我們不會出售你的資料。",
-        ],
-      },
-      {
-        heading: "廣告：Google AdMob",
-        body: [
-          "遊戲會顯示 Google AdMob 的廣告。獎勵影片永遠由你選擇：只有你點擊領取獎勵時才會播放。沒有橫幅廣告。",
-          "為了選擇和衡量廣告，AdMob 會收到你裝置的資訊（型號、系統版本、語言）、你看到和點擊的廣告，以及依 IP 位址推算的大致位置。只有當你在 App 詢問時允許追蹤（App 追蹤透明度），它才會收到裝置的廣告識別碼。若你拒絕，遊戲和廣告照常運作，只是廣告不會個人化。你可以隨時在 iPhone 的「設定 > 隱私權與安全性 > 追蹤」中變更。",
-          "在法律要求的地區（歐洲經濟區、英國、瑞士，以及設有隱私法的美國各州），要求任何廣告之前會先由 Google 的同意表單詢問你的選擇，之後可隨時在遊戲的「設定 > 隱私選項」中重新開啟。",
-          "Google 的政策說明了它如何使用這些資料：https://policies.google.com/technologies/ads",
+          "千刀廚房是一款在你的裝置上執行的遊戲。它沒有帳號，也不會索取你的姓名、電子郵件或通訊錄。為了讓遊戲穩定執行，它使用下方說明的服務。我們不會出售你的資料。",
         ],
       },
       {
         heading: "行動廣告歸因與成效衡量：Tenjin",
         body: [
           "我們使用 Tenjin 將安裝歸因於廣告活動並衡量成效。Tenjin 會收到安裝和工作階段資訊、裝置與 App 資訊、IP 位址、供應商或安裝識別碼；只有你允許追蹤時才可讀取 iOS 廣告識別碼（IDFA）。無論允許或拒絕，遊戲都會在你回答追蹤許可後連線 Tenjin。",
-          "遊戲會傳送首次遊玩、完成關卡、觀看獎勵廣告等選定事件，以及 AdMob 單次曝光的廣告收入和相關廣告資訊。Tenjin 代我們處理這些資料，並可能與已啟用的廣告合作夥伴（例如 Meta）分享歸因及事件資料，以衡量和最佳化廣告活動。你可在 iPhone「設定 > 隱私權與安全性 > 追蹤」更改許可。Tenjin 隱私權政策：https://tenjin.com/privacy/",
+          "遊戲會傳送首次遊玩、完成關卡等選定事件。Tenjin 代我們處理這些資料，並可能與已啟用的廣告合作夥伴（例如 Meta）分享歸因及事件資料，以衡量和最佳化廣告活動。你可在 iPhone「設定 > 隱私權與安全性 > 追蹤」更改許可。Tenjin 隱私權政策：https://tenjin.com/privacy/",
         ],
       },
       {
         heading: "遊戲統計與當機回報：Firebase",
         body: [
-          "遊戲會把遊戲事件傳送到 Google Analytics for Firebase（例如開始或完成一關、用時、是否顯示了廣告），並把當機回報傳送到 Firebase Crashlytics，以便我們修正問題、調整關卡難度。這些資料關聯的是隨機的 App 實例識別碼，而不是你的姓名，我們只做彙總使用。由 Google 代為處理：https://firebase.google.com/support/privacy",
+          "遊戲會把遊戲事件傳送到 Google Analytics for Firebase（例如開始或完成一關、用時），並把當機回報傳送到 Firebase Crashlytics，以便我們修正問題、調整關卡難度。這些資料關聯的是隨機的 App 實例識別碼，而不是你的姓名，我們只做彙總使用。由 Google 代為處理：https://firebase.google.com/support/privacy",
         ],
       },
       {
         heading: "安裝歸因：Apple Ads",
         body: [
           "如果遊戲是透過 Apple Ads 廣告活動安裝的，Apple 的歸因服務（AdServices）會告訴我們來自哪個廣告活動，不含個人資料。",
+        ],
+      },
+      {
+        heading: "購買",
+        body: [
+          "App 內購買由 Apple App Store 或 Google Play 依其付款條款處理。我們只收到購買了什麼的確認，絕不會收到你的付款資訊。",
         ],
       },
       {
@@ -338,7 +341,7 @@ const zhTw: AppLocalized = {
       {
         heading: "權限",
         body: [
-          "除上方的追蹤詢問外，遊戲不索取任何權限：不使用相機、麥克風、照片、通訊錄或精確位置。遊戲沒有內購。",
+          "除上方的追蹤詢問外，遊戲不索取任何權限：不使用相機、麥克風、照片、通訊錄或精確位置。",
           "本隱私權政策連結在遊戲的「設定」中。開啟時將由你的瀏覽器載入它。這次造訪發生在你的瀏覽器與本網站之間，與遊戲本身無關。",
         ],
       },
@@ -369,6 +372,12 @@ const zhTw: AppLocalized = {
         heading: "授權",
         body: [
           "我們授予你個人的、非專屬、不可轉讓的授權，允許你在自己擁有或控制的裝置上安裝並遊玩《千刀廚房》，僅限個人非商業用途，並受你取得本 App 時所適用的 App Store 或 Google Play 條款約束。",
+        ],
+      },
+      {
+        heading: "內購與遊戲內物品",
+        body: [
+          "App 內購買由 Apple App Store 或 Google Play 依其付款條款處理。退款由商店處理，而非由我們處理。",
         ],
       },
       {
