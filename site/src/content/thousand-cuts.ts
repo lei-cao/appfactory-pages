@@ -3,6 +3,7 @@ import type { AppContent, AppLocalized } from "./apps";
 
 const DEVELOPER = "APPFACTORY STUDIO PTE. LTD.";
 const UPDATED = "2026-12-09";
+const IMG = "/apps/thousand-cuts";
 
 const en: AppLocalized = {
   name: "Thousand Cut Kitchen",
@@ -14,12 +15,19 @@ const en: AppLocalized = {
   features: [
     { title: "One thumb, one knife", body: "Hold anywhere and the knife travels along a row of foods, chopping on the beat. There is nothing to aim and nothing to swipe." },
     { title: "Ice is a rest in the bar", body: "Each food hides a band of ice. Lift before it, press again after it. Frost at the edges only scrapes; the solid middle chips the blade." },
-    { title: "The band never stops", body: "Drums, bass and chords keep playing whether you cut or not. Your chops ride on top, and cutting well brings the tune in, layer by layer." },
-    { title: "A sharper edge every clean phrase", body: "Eight foods make one musical phrase. Play it cleanly and the edge climbs a step: 16 cuts a food, then 24, 32, 48, and on past 1,024." },
-    { title: "Three notches on the blade", body: "Chip it three times and the blade snaps. Start again a few steps lower and climb back." },
+    { title: "A sharper edge every clean phrase", body: "Eight foods make one musical phrase. Play it cleanly and the edge climbs a step: 16 cuts a food, then 24, 32, 48, and on past 1,024. Chip the blade three times and it snaps; start a few steps lower and climb back." },
+    { title: "The Dice course", body: "Cut tofu, then potato, then salmon, then a whole egg into slices, sticks and a pile of tiny cubes, all on the beat, with a counter of every cube." },
+    { title: "23 songs, preview any of them", body: "Funk, ska, disco, polka and classical favourites, some as ragtime piano. Every cut follows the song you pick, and the play button on any song, locked or not, plays a 20-second preview." },
     { title: "No ads, one purchase for all the music", body: "Three songs are free. One purchase unlocks every other song for good, and Restore Purchases brings it back on a new phone. No ads and no sign-up; progress stays on your device. English, Simplified Chinese and Traditional Chinese." },
   ],
-  screenshots: [],
+  screenshots: [
+    { src: `${IMG}/shots/01_chop.webp`, alt: "Thousand Cut Kitchen screenshot 1" },
+    { src: `${IMG}/shots/02_ice.webp`, alt: "Thousand Cut Kitchen screenshot 2" },
+    { src: `${IMG}/shots/03_edge.webp`, alt: "Thousand Cut Kitchen screenshot 3" },
+    { src: `${IMG}/shots/04_dice.webp`, alt: "Thousand Cut Kitchen screenshot 4" },
+    { src: `${IMG}/shots/05_egg.webp`, alt: "Thousand Cut Kitchen screenshot 5" },
+    { src: `${IMG}/shots/06_songs.webp`, alt: "Thousand Cut Kitchen screenshot 6" },
+  ],
   faqs: [
     { q: "Are there ads or in-app purchases?", a: "There are optional in-app purchases, processed by the App Store. There are no ads." },
     { q: "Do I need an account?", a: "No. There is no sign-up and no account." },
@@ -150,12 +158,19 @@ const zhCn: AppLocalized = {
   features: [
     { title: "一根拇指，一把刀", body: "按住屏幕任意位置，刀沿着一排食材前进，踩着节拍落刀。不用瞄准，也不用滑动。" },
     { title: "冰是小节里的休止", body: "每样食材里藏着一段冰。冰前松手，冰后再按。边缘的霜只会刮一下，中间的硬冰会崩刀。" },
-    { title: "乐队一直在演奏", body: "鼓、贝斯和和弦不会因为你停手而停。你的刀声叠在上面，切得好，旋律就一层一层进来。" },
-    { title: "每切好一段，刀更锋利", body: "八样食材是一个乐句。整句切干净，刀锋升一级：一样菜 16 刀，然后 24、32、48，一直到 1,024 以上。" },
-    { title: "刀上有三个缺口", body: "崩三次，刀就断了。降几级重新开始，再一级一级切回来。" },
+    { title: "每切好一段，刀更锋利", body: "八样食材是一个乐句。整句切干净，刀锋升一级：一样菜 16 刀，然后 24、32、48，一直到 1,024 以上。刀崩三次就断，降几级再一级一级切回来。" },
+    { title: "切丁模式", body: "从豆腐到土豆、三文鱼，最后是整个鸡蛋：先切片、再切条、最后切成一堆小丁，全都踩在节拍上，计数器记下每一颗丁。" },
+    { title: "23 首歌，首首能试听", body: "放克、斯卡、迪斯科、波尔卡和经典名曲，有的是拉格泰姆钢琴版。每一刀都跟着你选的歌；任何一首歌（包括未解锁的）点播放键都能试听 20 秒。" },
     { title: "没有广告，一次购买解锁全部音乐", body: "三首歌免费。一次购买永久解锁其余所有歌曲，换手机时用「恢复购买」找回。没有广告，无需注册，进度只保存在你的设备上。支持英文、简体中文和繁体中文。" },
   ],
-  screenshots: [],
+  screenshots: [
+    { src: `${IMG}/shots/01_chop.webp`, alt: "千刀厨房 截图 1" },
+    { src: `${IMG}/shots/02_ice.webp`, alt: "千刀厨房 截图 2" },
+    { src: `${IMG}/shots/03_edge.webp`, alt: "千刀厨房 截图 3" },
+    { src: `${IMG}/shots/04_dice.webp`, alt: "千刀厨房 截图 4" },
+    { src: `${IMG}/shots/05_egg.webp`, alt: "千刀厨房 截图 5" },
+    { src: `${IMG}/shots/06_songs.webp`, alt: "千刀厨房 截图 6" },
+  ],
   faqs: [
     { q: "有广告或内购吗？", a: "有可选的内购，由 App Store 处理。没有广告。" },
     { q: "需要注册账号吗？", a: "不需要。无需注册，也没有账号。" },
@@ -286,12 +301,19 @@ const zhTw: AppLocalized = {
   features: [
     { title: "一根拇指，一把刀", body: "按住螢幕任意位置，刀沿著一排食材前進，踩著節拍落刀。不用瞄準，也不用滑動。" },
     { title: "冰是小節裡的休止", body: "每樣食材裡藏著一段冰。冰前鬆手，冰後再按。邊緣的霜只會刮一下，中間的硬冰會崩刀。" },
-    { title: "樂隊一直在演奏", body: "鼓、貝斯和和弦不會因為你停手而停。你的刀聲疊在上面，切得好，旋律就一層一層進來。" },
-    { title: "每切好一段，刀更鋒利", body: "八樣食材是一個樂句。整句切乾淨，刀鋒升一級：一樣菜 16 刀，然後 24、32、48，一直到 1,024 以上。" },
-    { title: "刀上有三個缺口", body: "崩三次，刀就斷了。降幾級重新開始，再一級一級切回來。" },
+    { title: "每切好一段，刀更鋒利", body: "八樣食材是一個樂句。整句切乾淨，刀鋒升一級：一樣菜 16 刀，然後 24、32、48，一直到 1,024 以上。刀崩三次就斷，降幾級再一級一級切回來。" },
+    { title: "切丁模式", body: "從豆腐到馬鈴薯、鮭魚，最後是整顆雞蛋：先切片、再切條、最後切成一堆小丁，全都踩在節拍上，計數器記下每一顆丁。" },
+    { title: "23 首歌，首首能試聽", body: "放克、斯卡、迪斯可、波卡和經典名曲，有的是拉格泰姆鋼琴版。每一刀都跟著你選的歌；任何一首歌（包括未解鎖的）點播放鍵都能試聽 20 秒。" },
     { title: "沒有廣告，一次購買解鎖全部音樂", body: "三首歌免費。一次購買永久解鎖其餘所有歌曲，換手機時用「恢復購買」找回。沒有廣告，無需註冊，進度只儲存在你的裝置上。支援英文、簡體中文和繁體中文。" },
   ],
-  screenshots: [],
+  screenshots: [
+    { src: `${IMG}/shots/01_chop.webp`, alt: "千刀廚房 截圖 1" },
+    { src: `${IMG}/shots/02_ice.webp`, alt: "千刀廚房 截圖 2" },
+    { src: `${IMG}/shots/03_edge.webp`, alt: "千刀廚房 截圖 3" },
+    { src: `${IMG}/shots/04_dice.webp`, alt: "千刀廚房 截圖 4" },
+    { src: `${IMG}/shots/05_egg.webp`, alt: "千刀廚房 截圖 5" },
+    { src: `${IMG}/shots/06_songs.webp`, alt: "千刀廚房 截圖 6" },
+  ],
   faqs: [
     { q: "有廣告或內購嗎？", a: "有可選的內購，由 App Store 處理。沒有廣告。" },
     { q: "需要註冊帳號嗎？", a: "不需要。無需註冊，也沒有帳號。" },
@@ -415,6 +437,8 @@ const zhTw: AppLocalized = {
 export const thousandCuts: AppContent = {
   slug: "thousand-cuts",
   category: "game",
+  icon: `${IMG}/icon.png`,
+  ogImage: `${IMG}/og.png`,
   buildNumber: 18,
   version: "1.0.0",
   status: "building",
