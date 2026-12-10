@@ -2,7 +2,7 @@
 import type { AppContent, AppLocalized } from "./apps";
 
 const DEVELOPER = "APPFACTORY STUDIO PTE. LTD.";
-const UPDATED = "2026-12-09";
+const UPDATED = "2026-12-10";
 const IMG = "/apps/thousand-cuts";
 
 const en: AppLocalized = {
@@ -11,7 +11,7 @@ const en: AppLocalized = {
   tagline: "Hold to chop along the beat. Lift for the ice.",
   subtitle: "ASMR Slicing to the Beat",
   oneLiner: "A rhythm slicing game with one thumb: hold and the knife chops in time with the band, let go before a band of ice, hold again after it. Play a phrase cleanly and the blade gets sharper, from 16 cuts a food to more than a thousand.",
-  statusNote: "In development for iPhone.",
+  statusNote: "Free on the App Store for iPhone.",
   features: [
     { title: "One thumb, one knife", body: "Hold anywhere and the knife travels along a row of foods, chopping on the beat. There is nothing to aim and nothing to swipe." },
     { title: "Ice is a rest in the bar", body: "Each food hides a band of ice. Lift before it, press again after it. Frost at the edges only scrapes; the solid middle chips the blade." },
@@ -154,7 +154,7 @@ const zhCn: AppLocalized = {
   tagline: "按住，跟着节拍切。遇到冰，松手。",
   subtitle: "跟着节拍切菜的解压游戏",
   oneLiner: "一根拇指就能玩的节奏切菜游戏：按住，刀就跟着乐队的节拍切下去；冰带之前松手，过了冰带再按。整段切得干净，刀就更锋利，从一样菜切 16 刀到一千多刀。",
-  statusNote: "正在开发中，即将登陆 iPhone。",
+  statusNote: "已在 App Store 免费上架，支持 iPhone。",
   features: [
     { title: "一根拇指，一把刀", body: "按住屏幕任意位置，刀沿着一排食材前进，踩着节拍落刀。不用瞄准，也不用滑动。" },
     { title: "冰是小节里的休止", body: "每样食材里藏着一段冰。冰前松手，冰后再按。边缘的霜只会刮一下，中间的硬冰会崩刀。" },
@@ -297,7 +297,7 @@ const zhTw: AppLocalized = {
   tagline: "按住，跟著節拍切。遇到冰，鬆手。",
   subtitle: "跟著節拍切菜的紓壓遊戲",
   oneLiner: "一根拇指就能玩的節奏切菜遊戲：按住，刀就跟著樂隊的節拍切下去；冰帶之前鬆手，過了冰帶再按。整段切得乾淨，刀就更鋒利，從一樣菜切 16 刀到一千多刀。",
-  statusNote: "正在開發中，即將登上 iPhone。",
+  statusNote: "已在 App Store 免費上架，支援 iPhone。",
   features: [
     { title: "一根拇指，一把刀", body: "按住螢幕任意位置，刀沿著一排食材前進，踩著節拍落刀。不用瞄準，也不用滑動。" },
     { title: "冰是小節裡的休止", body: "每樣食材裡藏著一段冰。冰前鬆手，冰後再按。邊緣的霜只會刮一下，中間的硬冰會崩刀。" },
@@ -439,9 +439,11 @@ export const thousandCuts: AppContent = {
   category: "game",
   icon: `${IMG}/icon.png`,
   ogImage: `${IMG}/og.png`,
+  appStoreUrl: "https://apps.apple.com/app/apple-store/id6844206315?pt=119559267&ct=site&mt=8",
+  appStoreId: "6844206315",
   buildNumber: 18,
   version: "1.0.0",
-  status: "building",
+  status: "live",
   platforms: ["iOS", "Android"],
   schemaCategory: "GameApplication",
   developer: DEVELOPER,
