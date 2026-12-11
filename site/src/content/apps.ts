@@ -142,6 +142,7 @@ import { harvestTown } from "./harvest-town";
 import { popline } from "./popline";
 import { cannonCubes } from "./cannon-cubes";
 import { thousandCuts } from "./thousand-cuts";
+import { kitchenLife } from "./kitchen-life";
 
 export const apps: AppContent[] = [
   pokerNight,
@@ -158,6 +159,7 @@ export const apps: AppContent[] = [
   popline,
   cannonCubes,
   thousandCuts,
+  kitchenLife,
 ];
 
 /** The developer name privacy policies use when an app sets none. */
