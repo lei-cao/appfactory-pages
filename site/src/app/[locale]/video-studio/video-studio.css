@@ -1,0 +1,58 @@
+/* Video Studio pages (appfactory.sg/video-studio and /video-studio/privacy). Ride on the hub's dark room: tokens,
+   bar, button and links come from hub.css; this file only lays out a readable text column. */
+
+.hub.vstudio {
+  min-height: 100vh;
+  padding: 0 var(--margin) calc(var(--section) / 2);
+}
+
+.vstudio .bar {
+  position: static;
+  padding-inline: 0;
+}
+
+.vstudio__doc {
+  max-width: 44em;
+  padding-block: clamp(32px, 6vw, 72px);
+  display: grid;
+  gap: 18px;
+}
+
+.vstudio__doc h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--step-head);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.vstudio__doc h2 {
+  margin: 24px 0 0;
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+
+.vstudio__doc p,
+.vstudio__doc ul {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vstudio__doc ul {
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+}
+
+.vstudio__doc a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vstudio__foot {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
