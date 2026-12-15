@@ -101,6 +101,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [
     ...entriesFor(hubOrigin(), "/"),
     ...entriesFor(hubOrigin(), "/chat-derby"),
+    ...entriesFor(hubOrigin(), "/video-studio"),
+    ...entriesFor(hubOrigin(), "/video-studio/privacy"),
   ];
   for (const app of apps) {
     // External apps live on their own domain — skip subdomain sitemap entries.
