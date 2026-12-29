@@ -8,10 +8,10 @@ const IMG = "/apps/capybara-cafe";
 const en: AppLocalized = {
   name: "Capybara Café",
   storeName: "Capybara Café: Animal Kitchen",
-  tagline: "A table for Miso",
+  tagline: "Pancakes for Coco",
   subtitle: "Cook, decorate and serve",
-  oneLiner: "Miso wants bell peppers on a pizza. You’ve just rolled out the dough when the bell rings. Finish the sauce or greet the next guest? Your kitchen will wait.",
-  statusNote: "Coming to iPhone and Android. Play in English or Simplified Chinese.",
+  oneLiner: "The bell rings just as you flip Coco’s first pancake. Seat the next guest, then come back to stack the pancakes, pipe a swirl of cream and add your favorite fruit.",
+  statusNote: "12 recipes · 5 friends · English and Simplified Chinese",
   features: [
     { title: "Pick the berries", body: "Swirl strawberries in the water, press them into cream and churn a scoop for a sundae." },
     { title: "Make it yours", body: "Flip a tall pancake stack. Pipe a curl of cream and add as much fruit as you like. A tap undoes the last flourish." },
@@ -136,10 +136,10 @@ const en: AppLocalized = {
 const zhCn: AppLocalized = {
   name: "水豚咖啡馆",
   storeName: "水豚咖啡馆：动物厨房",
-  tagline: "咪酥的披萨，要加甜椒！",
+  tagline: "给可可做一盘松饼",
   subtitle: "摘果子、做美食，和小动物一起开店",
-  oneLiner: "刚擀好面团，门口的铃又响了。先把番茄酱抹匀，还是先招呼下一位客人？厨房会等你回来。",
-  statusNote: "即将登陆 iPhone 和 Android，支持简体中文和英文。",
+  oneLiner: "刚给可可的第一张松饼翻了面，门铃就响了。招呼新客人坐好，再回厨房把松饼叠高，挤一圈奶油，摆上你喜欢的水果。",
+  statusNote: "12 道食谱 · 5 位小伙伴 · 简体中文和英文",
   features: [
     { title: "摘一篮草莓", body: "用手指搅动水面，把草莓洗干净。压成果泥，拌入奶油，再挖一球冰淇淋。" },
     { title: "松饼叠几层？", body: "一张张翻面，挤一圈奶油，摆上喜欢的水果。摆歪了就点一下撤销。" },
@@ -264,10 +264,10 @@ const zhCn: AppLocalized = {
 const zhTw: AppLocalized = {
   name: "水豚咖啡館",
   storeName: "水豚咖啡館：動物廚房",
-  tagline: "咪酥的披薩，要加甜椒！",
+  tagline: "給可可做一盤鬆餅",
   subtitle: "摘果子、做美食，和小動物一起開店",
-  oneLiner: "才剛擀好麵糰，門口的鈴又響了。先把番茄醬抹勻，還是先招呼下一位客人？廚房會等你回來。",
-  statusNote: "即將登上 iPhone 和 Android，支援簡體中文和英文。",
+  oneLiner: "剛幫可可的第一片鬆餅翻了面，門鈴就響了。招呼新客人入座，再回廚房把鬆餅疊高，擠一圈鮮奶油，擺上你喜歡的水果。",
+  statusNote: "12 道食譜 · 5 位小夥伴 · 簡體中文和英文",
   features: [
     { title: "摘一籃草莓", body: "用手指攪動水面，把草莓洗乾淨。壓成果泥，拌入鮮奶油，再挖一球冰淇淋。" },
     { title: "鬆餅要疊幾層？", body: "一張張翻面，擠一圈鮮奶油，擺上喜歡的水果。擺歪了就點一下復原。" },
@@ -395,7 +395,7 @@ export const capybaraCafe: AppContent = {
   icon: `${IMG}/icon.png`,
   buildNumber: 20,
   version: "1.0",
-  status: "building",
+  status: "in-review",
   platforms: ["iOS", "Android"],
   schemaCategory: "GameApplication",
   developer: DEVELOPER,
