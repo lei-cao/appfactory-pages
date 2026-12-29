@@ -1,7 +1,3 @@
-// App registry — the single place a new app is added to appear on the hub
-// and get its own <slug>.appfactory.sg site. `scripts/add-app.mjs` handles
-// the matching DNS + Vercel domain setup.
-
 import type { Locale } from "@/lib/i18n";
 
 export type AppStatus = "building" | "testflight" | "in-review" | "live";
@@ -143,6 +139,7 @@ import { popline } from "./popline";
 import { cannonCubes } from "./cannon-cubes";
 import { thousandCuts } from "./thousand-cuts";
 import { kitchenLife } from "./kitchen-life";
+import { capybaraCafe } from "./capybara-cafe";
 
 export const apps: AppContent[] = [
   pokerNight,
@@ -160,6 +157,7 @@ export const apps: AppContent[] = [
   cannonCubes,
   thousandCuts,
   kitchenLife,
+  capybaraCafe,
 ];
 
 /** The developer name privacy policies use when an app sets none. */
