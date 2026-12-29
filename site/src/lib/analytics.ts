@@ -1,6 +1,3 @@
-// Pure GA4 helpers (no React) so they can be unit-tested. The loader lives in
-// components/analytics.tsx; it renders nothing unless NEXT_PUBLIC_GA_ID is set.
-
 /** EEA (EU + IS, LI, NO), UK and Switzerland. */
 export const GA_DENIED_REGIONS = [
   "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
@@ -64,7 +61,6 @@ export function appSlugFor(
   if (explicit) return explicit;
   if (DOMAIN_SLUGS[hostname]) return DOMAIN_SLUGS[hostname];
   const sub = hostname.match(/^([a-z0-9-]+)\.appfactory\.sg$/)?.[1];
-  // A rebranded app's host label differs from its slug; GA keeps the slug.
   if (sub && sub !== "www") return HOST_SLUGS[sub] ?? sub;
   const m = pathname.match(/^(?:\/(?:zh-cn|zh-tw))?\/apps\/([a-z0-9-]+)/);
   return m ? m[1] : "hub";
@@ -76,6 +72,8 @@ export function appSlugFor(
  * promises nothing leaves the browser (decision D11); GA's `page_location`
  * would include that fragment, so the loader skips these paths entirely.
  */
-export function analyticsDisabledFor(pathname: string): boolean {
+export function analyticsDisabledFor(pathname: string, hostname = ""): boolean {
+  if (hostname.toLowerCase() === "capybara-cafe.appfactory.sg") return true;
+  if (/^(\/(en|zh-cn|zh-tw))?\/apps\/capybara-cafe(\/|$)/i.test(pathname)) return true;
   return /^(\/(en|zh-cn|zh-tw))?\/go\/tracesheet\/l\/?$/i.test(pathname);
 }

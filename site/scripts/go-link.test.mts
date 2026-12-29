@@ -1,6 +1,3 @@
-// Unit tests for the /go short-link resolver. Run: npm test (Node >= 23
-// strips the TypeScript types natively; no test framework needed).
-
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -15,9 +12,6 @@ import {
 
 const APEX = "appfactory.sg";
 
-// Mirror of the registry's routing fields (src/content/*.ts). The registry uses
-// the "@/" alias, so "registry fixture matches the content files" below reads
-// the sources as text to keep this table honest.
 const PN_PLAY = "https://play.google.com/store/apps/details?id=sg.appfactory.poker_night";
 const REGISTRY = [
   { file: "poker-night", slug: "poker-night", appStoreId: "6788786222", playStoreUrl: PN_PLAY },
@@ -35,9 +29,9 @@ const REGISTRY = [
   { file: "cannon-cubes", slug: "cannon-cubes", host: "otter-harbor", appStoreId: "6836559489" },
   { file: "thousand-cuts", slug: "thousand-cuts", appStoreId: "6844206315" },
   { file: "kitchen-life", slug: "kitchen-life" },
+  { file: "capybara-cafe", slug: "capybara-cafe" },
 ] as { file: string; slug: string; host?: string; goAliases?: string[]; domain?: string; appStoreId?: string; playStoreUrl?: string; playGoUrl?: string; playGo?: boolean; externalUrls?: { en: string } }[];
 
-// Not in the registry: exercises the Play branch (no live app has a Play URL yet).
 const PLAY_APP = { slug: "both", appStoreId: "123", playStoreUrl: "https://play.google.com/store/apps/details?id=x.y" };
 
 const APPS = [...REGISTRY, PLAY_APP];
@@ -87,7 +81,6 @@ test("registry fixture matches the content files", () => {
       `${a.file} goAliases`,
     );
     if (a.file === "ember-deck") {
-      // Its store URLs are ternaries on this flag; flip the fixture with it.
       assert.match(src, /const RELEASED = \{ ios: false, android: false \};/);
     } else {
       assert.equal(/^ {2}playStoreUrl:/m.test(src), !!a.playStoreUrl, `${a.file} playStoreUrl`);
@@ -129,7 +122,6 @@ test("Android: Play with the install referrer when listed, else the landing page
     go("/go/both/share", UA.android),
     redirect("https://play.google.com/store/apps/details?id=x.y&referrer=utm_source%3Dshare%26utm_medium%3Dgo%26utm_campaign%3Dboth"),
   );
-  // LingoWonders (slug tracesheet) is iOS-only; lingowonders.com is its landing page.
   assert.deepEqual(
     go("/go/tracesheet/ig-reels", UA.android),
     redirect("https://lingowonders.com/?utm_source=ig-reels&utm_medium=go&utm_campaign=tracesheet"),
@@ -192,7 +184,6 @@ test("detect page: touch screen -> App Store, else landing; no-JS falls back to 
   assert.ok(html.includes("location.replace(navigator.maxTouchPoints>1?I:O)"));
   assert.ok(html.includes(`<noscript><meta http-equiv="refresh" content="0;url=${other.replace(/&/g, "&amp;")}">`));
   assert.ok(html.includes('<meta name="robots" content="noindex">'));
-  // A hostile URL can't break out of the script or the attribute.
   const evil = detectPage('x</script><script>alert(1)</script>', 'y"><script>');
   assert.ok(!evil.includes("</script><script>"));
   assert.ok(!evil.includes('y"><script>'));
