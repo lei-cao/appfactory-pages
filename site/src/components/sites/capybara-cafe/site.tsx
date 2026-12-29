@@ -2,8 +2,9 @@
 import { DefaultShell } from "../shared/default-shell";
 import { GenericLanding } from "../shared/generic-landing";
 import type { SiteModule } from "../types";
+import styles from "./site.module.css";
 
 export const site: SiteModule = {
   Landing: ({ locale }) => <GenericLanding locale={locale} slug="capybara-cafe" />,
-  Shell: (props) => <DefaultShell {...props} />,
+  Shell: (props) => <DefaultShell {...props} className={styles.site} />,
 };
